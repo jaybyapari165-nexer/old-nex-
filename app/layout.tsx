@@ -1,30 +1,59 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { company } from "@/lib/content"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
 })
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(company.siteUrl),
+  title: {
+    default: "TenderNex India | Government tender and GeM support",
+    template: "%s | TenderNex India",
+  },
+  description:
+    "TenderNex India finds suitable government and GeM tenders, prepares the documents, submits the bid and supports you through the order. Based in Kolkata.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    siteName: "TenderNex India",
+    title: "TenderNex India | Government tender and GeM support",
+    description:
+      "From tender search to payment follow-up: documents, bids, GeM catalogue and post-order support.",
+    url: company.siteUrl,
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#f6f8fa",
+  width: "device-width",
+  initialScale: 1,
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn("antialiased", plexSans.variable, plexMono.variable)}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="bg-paper text-ink">{children}</body>
     </html>
   )
 }
